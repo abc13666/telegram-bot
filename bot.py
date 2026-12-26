@@ -119,13 +119,13 @@ def start_scheduler():
 app = Flask(__name__)
 
 
-@app.route("/")
+@app.route("/", methods=["GET", "HEAD"])
 def index():
     """Главная страница — по ней будет пинговать UptimeRobot."""
-    return "Бот работает! ✅"
+    return "Бот работает! ✅", 200
 
 
-@app.route("/health")
+@app.route("/health", methods=["GET", "HEAD"])
 def health():
     """Health-check эндпоинт для Render."""
     return {"status": "ok"}, 200
@@ -179,5 +179,4 @@ if __name__ == "__main__":
     # Render передаёт номер порта в переменной окружения PORT.
     port = int(os.environ.get("PORT", 5000))
     print(f"[WEB] Flask слушает порт {port}...", flush=True)
-    app.run(host="0.0.0.0", port=port)
-
+    app.run(host="0.0.0.0", port=port, threaded=True)
